@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* Dark mode turns on when <html> has the "dark" class (see context/ThemeContext.js) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-aero: "Segoe UI", Frutiger, "Frutiger Linotype", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Theme colors (light mode). Components use these as Tailwind classes, e.g. text-ink */
+@theme static {
+  --color-deep: #0b3a53;
+  --color-aqua: #19b5e8;
+  --color-leaf: #7ed957;
+
+  --color-ink: #0b3a53;
+
+  --color-bg-1: #25a9ee;
+  --color-bg-2: #62c9fb;
+  --color-bg-3: #a6e3ff;
+  --color-bg-4: #d6f4ff;
+  --color-bg-5: #e9fbff;
+
+  --color-glass-top: rgba(255, 255, 255, 0.78);
+  --color-glass-bottom: rgba(205, 241, 255, 0.4);
+  --color-glass-edge: rgba(255, 255, 255, 0.85);
+  --color-gloss: rgba(255, 255, 255, 0.6);
+
+  --color-sun: rgba(255, 255, 235, 0.98);
+  --color-sun-mid: rgba(255, 255, 205, 0.45);
+  --color-ray: rgba(255, 255, 255, 0.32);
+  --color-cloud: rgba(255, 255, 255, 0.95);
+
+  --color-hill-back-top: #c8f7a2;
+  --color-hill-back-bottom: #7ed957;
+  --color-hill-front-top: #8fe060;
+  --color-hill-front-bottom: #3f9e25;
+
+  --color-grad-a: #0a7fb0;
+  --color-grad-b: #0e9bd0;
+  --color-grad-c: #3f9e25;
+}
+
+/* Same colors, night version */
+.dark {
+  --color-ink: #e4f6ff;
+
+  --color-bg-1: #04122b;
+  --color-bg-2: #0a2a52;
+  --color-bg-3: #0f4a7a;
+  --color-bg-4: #166a9a;
+  --color-bg-5: #1d86b0;
+
+  --color-glass-top: rgba(18, 58, 96, 0.72);
+  --color-glass-bottom: rgba(8, 34, 64, 0.5);
+  --color-glass-edge: rgba(140, 210, 255, 0.35);
+  --color-gloss: rgba(255, 255, 255, 0.14);
+
+  --color-sun: rgba(200, 225, 255, 0.55);
+  --color-sun-mid: rgba(150, 190, 255, 0.2);
+  --color-ray: rgba(180, 215, 255, 0.12);
+  --color-cloud: rgba(150, 185, 230, 0.28);
+
+  --color-hill-back-top: #2e7a4a;
+  --color-hill-back-bottom: #1b5a31;
+  --color-hill-front-top: #1f6b34;
+  --color-hill-front-bottom: #0d3b1d;
+
+  --color-grad-a: #7fdcff;
+  --color-grad-b: #5ccbf5;
+  --color-grad-c: #9be86f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animations used with Tailwind classes like animate-[rise_17s_linear_infinite] */
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(18px, -55vh);
+  }
+  100% {
+    transform: translate(-12px, -120vh);
+    opacity: 0;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-35vw);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
